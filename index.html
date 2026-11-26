@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>牙齿保卫战</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- 开始界面 -->
+<div id="startScreen" class="overlay">
+  <div class="panel">
+    <div class="titleEmoji">🦷</div>
+    <h1>牙齿保卫战</h1>
+    <p class="subtitle">拖动小牙齿走位，牙刷会自动攻击！<br>坚持住，打败蛀牙菌大王！</p>
+    <button id="startBtn" class="bigBtn">开始游戏</button>
+    <p class="hint">手机：手指按住拖动 ｜ 电脑：方向键或鼠标拖动</p>
+    <button id="tutBtn" class="linkBtn">🎓 重玩教学关</button>
+  </div>
+</div>
+
+<!-- 升级选卡界面 -->
+<div id="levelUpScreen" class="overlay hidden">
+  <div class="panel">
+    <h2>升级啦！选一个护牙法宝</h2>
+    <div id="cards" class="cards"></div>
+  </div>
+</div>
+
+<!-- 出发装备选择界面 -->
+<div id="pickScreen" class="overlay hidden">
+  <div class="panel">
+    <h2>🎒 选择出发装备</h2>
+    <p class="groupLabel">初始武器</p>
+    <div id="pickWeapons" class="pickGrid"></div>
+    <p class="groupLabel">初始遗物</p>
+    <div id="pickRelics" class="pickGrid"></div>
+    <p style="height:8px"></p>
+    <button id="pickGoBtn" class="bigBtn">🚀 出发！</button>
+  </div>
+</div>
+
+<!-- 诊所商店界面 -->
+<div id="shopScreen" class="overlay hidden">
+  <div class="panel">
+    <h2>🏥 牙科诊所补给站</h2>
+    <p class="subtitle" id="shopHint">打败 boss 的奖励！用金币做个护牙治疗吧　<b id="shopCoins"></b></p>
+    <div id="relicCards" class="cards"></div>
+    <p style="height:6px"></p>
+    <button id="shopDoneBtn" class="bigBtn">继续冒险</button>
+    <br>
+    <button id="shopQuizBtn" class="linkBtn">🎬 看科普视频答题，免费得一件遗物</button>
+  </div>
+</div>
+
+<!-- 暂停界面 -->
+<div id="pauseScreen" class="overlay hidden">
+  <div class="panel">
+    <div class="titleEmoji">⏸️</div>
+    <h2>休息一下</h2>
+    <button id="resumeBtn" class="bigBtn">继续战斗</button>
+    <p style="height:10px"></p>
+    <button id="restartBtn" class="bigBtn gray">重新开始</button>
+  </div>
+</div>
+
+<!-- 结算界面 -->
+<div id="endScreen" class="overlay hidden">
+  <div class="panel">
+    <div id="endEmoji" class="titleEmoji"></div>
+    <h1 id="endTitle"></h1>
+    <p id="endStats" class="subtitle"></p>
+    <div id="endTip" class="tipBox"></div>
+    <button id="reviveBtn" class="bigBtn gold hidden">🎬 看视频答题复活</button>
+    <p style="height:10px"></p>
+    <button id="retryBtn" class="bigBtn">再来一局</button>
+  </div>
+</div>
+
+<!-- 科普视频答题界面 -->
+<div id="quizScreen" class="overlay hidden">
+  <div class="panel">
+    <h2>🎬 护牙小课堂</h2>
+    <p class="subtitle">看完视频答对题目，就能赢得 <b id="quizPrize"></b>！</p>
+    <div id="videoBox"></div>
+    <div id="quizBody" class="hidden">
+      <p id="quizQ" class="quizQ"></p>
+      <div id="quizOpts"></div>
+      <div id="quizFb" class="tipBox hidden"></div>
+      <button id="quizNextBtn" class="bigBtn hidden"></button>
+    </div>
+    <button id="quizCancelBtn" class="linkBtn">先不看了</button>
+  </div>
+</div>
+
+<button id="muteBtn" title="声音开关">🔊</button>
+<button id="pauseBtn" class="hidden" title="暂停">⏸️</button>
+
+<script src="game.js"></script>
+</body>
+</html>
